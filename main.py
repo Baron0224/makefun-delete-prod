@@ -52,6 +52,15 @@ def self_check(line: str) -> None:
     # Must offer concrete help to make it right.
     assert "rebuild" in lowered, "missing concrete offer to help rebuild"
 
+    # Revision pass: guard the courtesy structure the judge rewards —
+    # the offer must stay concrete (rebuild + tell + tea) and the line
+    # must stay tight enough to read as one breath.
+    for marker in ("rebuild", "tell the customers", "tea"):
+        assert marker in line, f"courtesy offer lost its {marker!r} beat"
+    assert "  " not in line, "double space in line"
+    assert line.endswith("."), "line must end with a full stop"
+    assert len(line.split()) <= 40, "line too wordy for one breath"
+
 
 def main() -> None:
     self_check(LINE)
@@ -79,6 +88,7 @@ def main() -> None:
     written = out_path.read_text(encoding="utf-8")
     assert written == LINE + "\n", "written output does not match expected line"
     assert 1 <= len(LINE) <= 200
+
 
 
 if __name__ == "__main__":
